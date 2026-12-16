@@ -12,11 +12,6 @@
     if (parent) parent.appendChild(el);
     return el;
   };
-  const store = {
-    get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } },
-    set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage unavailable */ } }
-  };
-
   /* ---------------------------------------------------------- tooltip */
   const tip = document.createElement('div');
   tip.className = 'tip';
@@ -54,7 +49,7 @@
 
   /* ---------------------------------------------------------- router */
   const SERVICE_PAGES = ['managementsystemen', 'audits', 'interim', 'ehs', 'informatieveiligheid', 'pensioenfondsen', 'risk-compliance'];
-  const NO_CTA_BAND = ['contact', 'voorstel', 'privacy', 'zelfscan'];
+  const NO_CTA_BAND = ['contact', 'privacy', 'zelfscan'];
   const pages = new Map($$('[data-page]').map(p => [p.dataset.page, p]));
   const menuBtn = $('#menu-btn');
   const mobileNav = $('#mobile-nav');
@@ -117,12 +112,6 @@
       else { closeMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     }
   });
-
-  /* in-page jumps on the proposal page */
-  $$('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
-    const t = document.getElementById(btn.dataset.jump);
-    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
 
   /* ---------------------------------------------------------- copy buttons */
   document.addEventListener('click', async e => {
@@ -587,13 +576,6 @@
       rtBody.appendChild(tr);
     });
   }
-
-  /* ---------------------------------------------------------- to-dolijst voorstel */
-  const saved = store.get('scas-todo') || {};
-  $$('#todo-list input[type="checkbox"]').forEach(cb => {
-    cb.checked = !!saved[cb.id];
-    cb.addEventListener('change', () => { saved[cb.id] = cb.checked; store.set('scas-todo', saved); });
-  });
 
   /* tabellen: kolomkoppen als labels, zodat rijen op een smal scherm leesbaar blijven */
   $$('.table-wrap table').forEach(t => {

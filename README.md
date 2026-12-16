@@ -22,5 +22,5 @@ Open `index.html` in een browser. Google Fonts wordt online geladen, dus een int
 
 ## Nog te doen vóór livegang
 
-- De pagina `#voorstel` (ontwerpvoorstel) is niet meer via de site bereikbaar, maar wel via de URL. Beslissen of ze verwijderd moet worden.
 - De tekst "Prototype: dit formulier verstuurt nog niets" in het contactformulier aanpassen of verwijderen.
+- Google Fonts laadt de lettertypes bij Google. Overwegen om ze lokaal te hosten, zoals het ontwerpvoorstel voorstelde, en de privacyverklaring daarop aan te passen.
