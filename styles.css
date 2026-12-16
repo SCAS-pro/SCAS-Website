@@ -210,16 +210,6 @@ h1:focus { outline: none; }
   vertical-align: middle;
 }
 
-/* ---------- prototype bar ---------- */
-.protobar { background: var(--tint); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: .86rem; }
-.protobar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-block: 8px; }
-.protobar b {
-  font-family: var(--font-mono); font-weight: 500; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--teal-ink); margin-right: 8px;
-}
-.protobar a { font-weight: 600; color: var(--ink); text-decoration: none; }
-.protobar a:hover { text-decoration: underline; }
-
 /* ---------- header ---------- */
 .site-header {
   position: sticky;
@@ -1180,3 +1170,17 @@ p.icard-body { color: var(--ink-2); }
 
 /* risk matrix and table side by side sooner, now the section uses the full width */
 @media (min-width: 1000px) { .risk-wrap { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: start; } }
+
+/* ---------- responsief: koppen en tabellen op smalle schermen (december 2026) ---------- */
+h1, h2, h3 { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .table-wrap { overflow: visible; border: 0; background: none; }
+  .table-wrap table, .report .table-wrap table, .risk-wrap table { min-width: 0; width: 100%; font-size: .95rem; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td, .table-wrap th { display: block; width: 100%; }
+  .table-wrap tr { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .table-wrap td, .table-wrap th { border-bottom: 0; border-top: 1px solid var(--line); padding: 10px 14px; white-space: normal; }
+  .table-wrap td:first-child, .table-wrap th:first-child { border-top: 0; }
+  .table-wrap td.mono, .table-wrap td.period, .report .table-wrap td:last-child { white-space: normal; }
+  .table-wrap td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 500 .66rem/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+}

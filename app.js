@@ -59,7 +59,6 @@
   const menuBtn = $('#menu-btn');
   const mobileNav = $('#mobile-nav');
   const ctaBand = $('#cta-band');
-  const protoLink = $('#proto-link');
   let pendingTarget = null;
   let firstRender = true;
 
@@ -88,13 +87,6 @@
       else a.removeAttribute('aria-current');
     });
     ctaBand.hidden = NO_CTA_BAND.includes(id);
-    if (id === 'voorstel') {
-      protoLink.href = '#home';
-      protoLink.firstChild.textContent = 'Terug naar de website ';
-    } else {
-      protoLink.href = '#voorstel';
-      protoLink.firstChild.textContent = 'Lees het ontwerpvoorstel ';
-    }
     closeMenu();
     hideTip();
     const target = pendingTarget ? document.getElementById(pendingTarget) : null;
@@ -601,6 +593,16 @@
   $$('#todo-list input[type="checkbox"]').forEach(cb => {
     cb.checked = !!saved[cb.id];
     cb.addEventListener('change', () => { saved[cb.id] = cb.checked; store.set('scas-todo', saved); });
+  });
+
+  /* tabellen: kolomkoppen als labels, zodat rijen op een smal scherm leesbaar blijven */
+  $$('.table-wrap table').forEach(t => {
+    const heads = $$('thead th', t).map(th => th.textContent.trim());
+    $$('tbody tr', t).forEach(tr => {
+      Array.from(tr.children).forEach((cell, i) => {
+        if (heads[i] && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', heads[i]);
+      });
+    });
   });
 
   render();

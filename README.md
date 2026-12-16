@@ -22,5 +22,5 @@ Open `index.html` in een browser. Google Fonts wordt online geladen, dus een int
 
 ## Nog te doen vóór livegang
 
-- De prototype-balk bovenaan (`Prototype · Ontwerpvoorstel`) verwijderen.
-- De `claude:`-metatags in `index.html` verwijderen (niet nodig voor de werking).
+- De pagina `#voorstel` (ontwerpvoorstel) is niet meer via de site bereikbaar, maar wel via de URL. Beslissen of ze verwijderd moet worden.
+- De tekst "Prototype: dit formulier verstuurt nog niets" in het contactformulier aanpassen of verwijderen.
