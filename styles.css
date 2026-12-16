@@ -256,6 +256,31 @@ h1:focus { outline: none; }
 }
 @media (min-width: 1061px) { .mobile-nav { display: none; } }
 
+/* taalkeuze (rechts bovenaan in de header) */
+.lang-switch { position: relative; display: inline-flex; align-items: center; flex: none; }
+.lang-select {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  font: 600 .95rem/1.2 var(--font-body); color: var(--ink); background: transparent;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 9px 30px 9px 36px; cursor: pointer;
+}
+.lang-select:hover { border-color: var(--ink); }
+.lang-select option { background: var(--surface); color: var(--ink); }
+.lang-switch::after {
+  content: ""; position: absolute; right: 13px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+  border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: rotate(45deg); pointer-events: none;
+}
+.lang-switch .lang-ic {
+  position: absolute; left: 11px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px;
+  color: var(--ink-2); pointer-events: none;
+}
+@media (max-width: 480px) {
+  .site-header .wrap { gap: 10px; }
+  .brand svg { height: 28px; }
+  .lang-switch .lang-ic { display: none; }
+  .lang-select { padding: 9px 26px 9px 12px; }
+}
+
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
