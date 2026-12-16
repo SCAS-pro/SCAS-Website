@@ -1,0 +1,14 @@
+# Systeembestanden
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor en tijdelijke bestanden
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.log
+
+# Node (alleen als er later tooling bijkomt)
+node_modules/

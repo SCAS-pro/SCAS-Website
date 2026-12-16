@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 765" width="2400" height="765" role="img" aria-label="SCAS">
+  <!-- SCAS logo, vector redraw of the original artwork. Brand colours: navy #2A3C4A, petrol #0F99BD, aqua #9DD6E1. For light backgrounds. -->
+  <defs>
+    <mask id="scas-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="2400" height="765">
+      <rect width="2400" height="765" fill="#fff"/>
+      <circle cx="316" cy="377" r="88" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#scas-hole)" fill="none" stroke-width="131.5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#9DD6E1" d="M190.5 190.5L315.5 315.5L565 66" transform="rotate(180 315.4 381.9)"/>
+    <path stroke="#0F99BD" d="M190.5 190.5L315.5 315.5L565 66" transform="rotate(90 315.4 381.9)"/>
+    <path stroke="#2A3C4A" d="M190.5 190.5L315.5 315.5L565 66"/>
+  </g>
+  <g fill="#2A3C4A">
+    <path d="M887.7 165.5H1056A14 14 0 0 1 1070 179.5V213.5A40 40 0 0 1 1030 253.5H887.7A44 44 0 0 0 887.7 341.5H973.3A132 132 0 0 1 973.3 605.5H769A14 14 0 0 1 755 591.5V559.5A42 42 0 0 1 797 517.5H973.3A44 44 0 0 0 973.3 429.5H887.7A132 132 0 0 1 887.7 165.5Z"/>
+    <path d="M1321 165.5H1408A132 132 0 0 1 1540 297.5H1452A44 44 0 0 0 1408 253.5H1321A44 44 0 0 0 1277 297.5V473.5A44 44 0 0 0 1321 517.5H1408A44 44 0 0 0 1452 473.5H1540A132 132 0 0 1 1408 605.5H1321A132 132 0 0 1 1189 473.5V297.5A132 132 0 0 1 1321 165.5Z"/>
+    <path fill-rule="evenodd" d="M1689 165.5H1832A132 132 0 0 1 1964 297.5V565.5A40 40 0 0 1 1924 605.5H1745A132 132 0 0 1 1613 473.5V455.5A132 132 0 0 1 1745 323.5H1877V297.5A44 44 0 0 0 1833 253.5H1715A40 40 0 0 1 1675 213.5V179.5A14 14 0 0 1 1689 165.5ZM1877 411.5H1745A44 44 0 0 0 1701 455.5V473.5A44 44 0 0 0 1745 517.5H1877Z"/>
+    <path transform="translate(1292 0)" d="M887.7 165.5H1056A14 14 0 0 1 1070 179.5V213.5A40 40 0 0 1 1030 253.5H887.7A44 44 0 0 0 887.7 341.5H973.3A132 132 0 0 1 973.3 605.5H769A14 14 0 0 1 755 591.5V559.5A42 42 0 0 1 797 517.5H973.3A44 44 0 0 0 973.3 429.5H887.7A132 132 0 0 1 887.7 165.5Z"/>
+  </g>
+</svg>
