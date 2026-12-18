@@ -36,3 +36,5 @@ De GitHub-repository is de referentie voor de productieversie. Neem bij wijzigin
 ## Nog te doen
 
 - Google Fonts laadt de lettertypes bij Google. Overwegen om ze lokaal te hosten, zoals het ontwerpvoorstel voorstelde, en de privacyverklaring daarop aan te passen.
+
+GitHub Pages-publicatie: herbouw na activering van GitHub Actions op 18/12/2026.
