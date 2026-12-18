@@ -29,6 +29,7 @@ Het contactformulier verstuurt via het publieke Form.taxi-endpoint `https://form
 - Zonder werkend JavaScript blijft de verzendknop uitgeschakeld en heeft het formulier geen `action`: er gaat dan niets weg.
 - Velden: `name`, `organisation`, `email`, `phone`, `topic`, `message`, `privacy_read`, plus de functievelden `_lang`, `_replyto` en de honeypot `_gotcha` (moet overeenkomen met Form.taxi → Spam Shield).
 - "Bespreek dit resultaat" (zelfscan) en "Bespreek uw kaders" (regelgevingswijzer) vullen alleen onderwerp en tekst in; verzenden gebeurt pas na een klik op "Verstuur uw vraag".
+- Staat na een eerdere verzending nog het bedankpaneel, dan tonen die knoppen het formulier opnieuw met de overgenomen tekst (functie `toonFormulier` in `app.js`). Naam, e-mailadres en het vinkje vult de bezoeker opnieuw in; "Nieuw bericht" blijft het hele formulier leegmaken.
 - Succes wordt alleen getoond bij HTTP 200 en `success: true` van Form.taxi. Bij een fout of time-out blijft de invoer staan en wordt niet automatisch opnieuw verzonden.
 
 De GitHub-repository is de referentie voor de productieversie. Neem bij wijzigingen vanuit een Claude-artifact of prototype de contactsectie, het contactblok in `app.js` en de bijhorende vertalingen niet over zonder ze met deze versie te vergelijken.
