@@ -9,16 +9,19 @@ Statische website van SCAS GCV (www.scas.be). Geen build-stap nodig.
 - `app.js`: navigatie, zelfscan, regelgevingswijzer en risicomatrix
 - `img/`: afbeeldingen
 - `scas-logo.svg`, `scas-logo-donker.svg`: logo's
+- `fonts/`: lokaal gehoste lettertypes met `fonts.css` en de licentie `OFL.txt` (zie Lettertypes)
 
 ## Lokaal bekijken
 
-Open `index.html` in een browser. Google Fonts wordt online geladen, dus een internetverbinding is nodig voor de lettertypes.
+Open `index.html` in een browser, of start in de map van de repository een eenvoudige webserver (`python -m http.server 8000`) en open http://localhost:8000. Alle bestanden, ook de lettertypes, staan in de repository; er is geen internetverbinding nodig. Lokaal verstuurt het contactformulier nooit iets.
 
 ## Publiceren op GitHub Pages
 
 1. Ga in de repository naar **Settings → Pages**.
 2. Kies als bron **Deploy from a branch**, branch `main`, map `/ (root)`.
 3. De site staat daarna op de Pages-URL van de repository.
+
+GitHub Pages bouwt de site met de workflow "pages build and deployment", die acties van GitHub zelf gebruikt. In de organisatie SCAS-pro en in deze repository moet daarom "Allow actions created by GitHub" aan blijven staan (Settings → Actions → General). Na een merge in `main` controleren of die run groen is.
 
 ## Contactformulier (Form.taxi)
 
@@ -34,8 +37,11 @@ Het contactformulier verstuurt via het publieke Form.taxi-endpoint `https://form
 
 De GitHub-repository is de referentie voor de productieversie. Neem bij wijzigingen vanuit een Claude-artifact of prototype de contactsectie, het contactblok in `app.js` en de bijhorende vertalingen niet over zonder ze met deze versie te vergelijken.
 
-## Nog te doen
+## Lettertypes
 
-- Google Fonts laadt de lettertypes bij Google. Overwegen om ze lokaal te hosten, zoals het ontwerpvoorstel voorstelde, en de privacyverklaring daarop aan te passen.
+De site gebruikt Fira Sans (400, 500, 600, 700 en 400 cursief), Fira Sans Condensed (400 tot 700) en Fira Mono (400 en 500). Ze staan in `fonts/` en worden geladen via `fonts/fonts.css`; er gaat geen verzoek meer naar Google.
 
-GitHub Pages-publicatie: herbouw na activering van GitHub Actions op 18/12/2026.
+- Formaat: WOFF2, subsets `latin` en `latin-ext`, met dezelfde `unicode-range` en `font-display: swap` als vroeger bij Google Fonts. De teksten van de site gebruiken alleen `latin`; `latin-ext` dekt namen met bijvoorbeeld ł, ő of č in het formulier.
+- Bron: de npm-pakketten `@fontsource/fira-sans`, `@fontsource/fira-sans-condensed` en `@fontsource/fira-mono`, versie 5.3.1, ongewijzigd overgenomen.
+- Licentie: SIL Open Font License 1.1, met de copyrightvermeldingen uit de lettertypebestanden, in `fonts/OFL.txt`. Die licentie moet bij de bestanden blijven.
+- Een gewicht of stijl toevoegen: neem het bestand uit hetzelfde pakket over en voeg een `@font-face`-blok toe in `fonts/fonts.css`. Gebruik geen externe lettertypediensten; pas anders ook de privacyverklaring aan.
