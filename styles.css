@@ -796,6 +796,13 @@ a.card:hover { border-color: var(--teal); background: var(--tint); }
 .form-success h2 { font-size: 1.6rem; margin-bottom: 10px; }
 .form-success p { color: var(--ink-2); }
 .form-success .btn { margin-top: 18px; }
+/* Form.taxi-integratie (december 2026) */
+.field-hint { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.form-foot .form-status { flex-basis: 100%; font-size: .92rem; color: var(--ink-2); }
+.form-foot .form-status:empty { display: none; }
+.form-foot .form-status.is-fout { color: var(--critical); font-weight: 500; }
+.form-foot .form-status.is-info { color: var(--teal-ink); font-weight: 500; }
+.form-foot .form-note { flex-basis: 100%; }
 .details { display: grid; gap: 18px; }
 .details > div { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .details .eyebrow { display: block; margin-bottom: 4px; }

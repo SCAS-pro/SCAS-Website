@@ -20,7 +20,19 @@ Open `index.html` in een browser. Google Fonts wordt online geladen, dus een int
 2. Kies als bron **Deploy from a branch**, branch `main`, map `/ (root)`.
 3. De site staat daarna op de Pages-URL van de repository.
 
-## Nog te doen vóór livegang
+## Contactformulier (Form.taxi)
 
-- De tekst "Prototype: dit formulier verstuurt nog niets" in het contactformulier aanpassen of verwijderen.
+Het contactformulier verstuurt via het publieke Form.taxi-endpoint `https://form.taxi/s/w0he0fi0` (formulier "SCAS – Contact & Zelfscan"). Er is geen eigen backend, sleutel of token nodig; zet er ook nooit een in deze repository.
+
+- Code: de contactsectie in `index.html`, het blok "contactformulier (Form.taxi)" in `app.js` en de vertalingen in `VERTALINGEN` (NL, EN, FR, DE, ES).
+- Alleen op `scas.be` en `www.scas.be` wordt echt verzonden. Lokaal, op github.io en in de Claude-preview toont het formulier een simulatiemelding en verstuurt het niets.
+- Zonder werkend JavaScript blijft de verzendknop uitgeschakeld en heeft het formulier geen `action`: er gaat dan niets weg.
+- Velden: `name`, `organisation`, `email`, `phone`, `topic`, `message`, `privacy_read`, plus de functievelden `_lang`, `_replyto` en de honeypot `_gotcha` (moet overeenkomen met Form.taxi → Spam Shield).
+- "Bespreek dit resultaat" (zelfscan) en "Bespreek uw kaders" (regelgevingswijzer) vullen alleen onderwerp en tekst in; verzenden gebeurt pas na een klik op "Verstuur uw vraag".
+- Succes wordt alleen getoond bij HTTP 200 en `success: true` van Form.taxi. Bij een fout of time-out blijft de invoer staan en wordt niet automatisch opnieuw verzonden.
+
+De GitHub-repository is de referentie voor de productieversie. Neem bij wijzigingen vanuit een Claude-artifact of prototype de contactsectie, het contactblok in `app.js` en de bijhorende vertalingen niet over zonder ze met deze versie te vergelijken.
+
+## Nog te doen
+
 - Google Fonts laadt de lettertypes bij Google. Overwegen om ze lokaal te hosten, zoals het ontwerpvoorstel voorstelde, en de privacyverklaring daarop aan te passen.
