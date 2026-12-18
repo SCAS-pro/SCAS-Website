@@ -1389,7 +1389,7 @@
           <button class="btn btn-accent btn-small" type="button" id="scan-discuss" disabled>Bespreek dit resultaat</button>
           <button class="btn btn-ghost btn-small" type="button" id="scan-reset">Opnieuw beginnen</button>
         </div>
-        <p class="privacy-note">Indicatief, geen formele audit. Uw antwoorden blijven in uw browser; er wordt niets verstuurd.</p>
+        <p class="privacy-note">Indicatief, geen formele audit. Uw antwoorden blijven in uw browser; er wordt niets verstuurd, tenzij u het resultaat zelf via het contactformulier doorstuurt.</p>
       </aside>
     </div>
   </section>
@@ -1409,18 +1409,20 @@
   <section class="section section-tight">
     <div class="wrap contact-grid">
       <div>
-        <form class="form" id="contact-form" novalidate>
+        <form class="form" id="contact-form" method="post" novalidate>
+          <input type="hidden" name="_lang" value="nl">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-row">
-            <div class="field"><label for="c-name">Naam</label><input id="c-name" name="naam" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="c-org">Organisatie <small>(optioneel)</small></label><input id="c-org" name="organisatie" type="text" autocomplete="organization"></div>
+            <div class="field"><label for="c-name">Naam</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="150" required></div>
+            <div class="field"><label for="c-org">Organisatie <small>(optioneel)</small></label><input id="c-org" name="organisation" type="text" autocomplete="organization" maxlength="200"></div>
           </div>
           <div class="form-row">
-            <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="c-phone">Telefoon <small>(optioneel)</small></label><input id="c-phone" name="telefoon" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="field"><label for="c-phone">Telefoon <small>(optioneel)</small></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
           </div>
           <div class="field">
             <label for="c-subject">Waarover gaat het?</label>
-            <select id="c-subject" name="onderwerp">
+            <select id="c-subject" name="topic">
               <option value="implementatie">Implementatie van een managementsysteem</option>
               <option value="audit">Audit</option>
               <option value="interim">Interim management</option>
@@ -1432,16 +1434,19 @@
               <option value="andere">Iets anders</option>
             </select>
           </div>
-          <div class="field"><label for="c-message">Uw vraag</label><textarea id="c-message" name="bericht" required placeholder="Bijvoorbeeld: we willen volgend jaar ISO 9001 behalen en zoeken begeleiding."></textarea></div>
-          <label class="consent"><input id="c-consent" type="checkbox" required><span>Ik heb de <a href="#privacy">privacyverklaring</a> gelezen.</span></label>
+          <div class="field"><label for="c-message">Uw vraag</label><textarea id="c-message" name="message" required aria-describedby="c-message-hint" placeholder="Bijvoorbeeld: we willen volgend jaar ISO 9001 behalen en zoeken begeleiding."></textarea>
+            <p class="field-hint" id="c-message-hint">Vermeld geen vertrouwelijke bedrijfsinformatie, gevoelige persoonsgegevens of auditdocumenten. Controleer een ingevuld resultaat van de zelfscan of de regelgevingswijzer vóór u het verstuurt.</p></div>
+          <label class="consent"><input id="c-consent" name="privacy_read" value="ja" type="checkbox" required><span>Ik heb de <a href="#privacy">privacyverklaring</a> gelezen.</span></label>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit">Verstuur uw vraag</button>
-            <p>Prototype: dit formulier verstuurt nog niets.</p>
+            <button class="btn btn-primary" type="submit" id="c-submit" disabled>Verstuur uw vraag</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note" id="form-preview" hidden>Voorbeeldweergave: dit formulier verstuurt alleen op <a href="https://www.scas.be/#contact" target="_blank" rel="noopener">www.scas.be</a>.</p>
+            <p class="form-alt">Liever per e-mail? Schrijf naar <a href="mailto:info@scas.be">info@scas.be</a>.</p>
           </div>
         </form>
         <div class="form-success" id="form-success" tabindex="-1" hidden>
           <h2>Bedankt voor uw bericht</h2>
-          <p>In de definitieve website komt uw vraag hier rechtstreeks bij Kurt terecht. In dit prototype is niets verstuurd.</p>
+          <p>Uw bericht is verzonden. Kurt neemt zo snel mogelijk contact met u op. Hoort u niets, mail dan naar <a href="mailto:info@scas.be">info@scas.be</a>.</p>
           <button class="btn btn-ghost" type="button" id="form-again">Nieuw bericht</button>
         </div>
       </div>
@@ -1473,17 +1478,29 @@
       <h2>Wie is verantwoordelijk?</h2>
       <p>SCAS GCV, Bergstraat 30, 2290 Vorselaar, ondernemingsnummer 0636.828.853, e-mail info@scas.be.</p>
       <h2>Welke gegevens?</h2>
-      <p>De gegevens die u via het contactformulier of per e-mail bezorgt: naam, organisatie, e-mailadres, telefoonnummer en uw bericht. De zelfscan verwerkt geen persoonsgegevens: uw antwoorden blijven in uw browser.</p>
+      <p>De gegevens die u via het contactformulier of per e-mail bezorgt: naam, organisatie, e-mailadres, telefoonnummer en uw bericht, eventueel met de resultaten van de zelfscan of de regelgevingswijzer die u zelf meestuurt. Bij gebruik van het contactformulier verwerkt Form.taxi ook technische gegevens; meer daarover in de volgende rubriek.</p>
+      <h2>Gebruik van onze online formulieren</h2>
+      <p>Onze website maakt gebruik van Form.taxi (<a href="https://form.taxi" target="_blank" rel="noopener">form.taxi</a>) voor de verwerking en verzending van contactaanvragen.</p>
+      <p>Wanneer u het contactformulier verstuurt, worden de door u verstrekte gegevens via Form.taxi verwerkt en per e-mail aan SCAS bezorgd. Dit kan eveneens de resultaten van de zelfscan of de regelgevingswijzer omvatten, indien u ervoor kiest deze met SCAS te delen.</p>
+      <p>Form.taxi verwerkt daarnaast technische gegevens, waaronder uw IP-adres, browsertype, websitedomein en datum en tijdstip van toegang, onder meer voor de werking en beveiliging van het formulier.</p>
+      <p>De resultaten van de zelfscan en de regelgevingswijzer worden pas naar Form.taxi verzonden wanneer u het contactformulier daadwerkelijk verstuurt.</p>
+      <p>Wij verzoeken u geen vertrouwelijke bedrijfsinformatie of bijzondere categorieën van persoonsgegevens via het formulier te versturen.</p>
+      <p>Meer informatie over de verwerking van gegevens door Form.taxi vindt u in de <a href="https://form.taxi/en/privacy" target="_blank" rel="noopener">privacyverklaring van Form.taxi</a>.</p>
       <h2>Waarvoor?</h2>
-      <p>Om uw vraag te beantwoorden en, als u dat wenst, een samenwerking voor te bereiden. Rechtsgrond: maatregelen op uw verzoek voorafgaand aan een overeenkomst en het gerechtvaardigd belang om op vragen te antwoorden (artikel 6.1.b en 6.1.f AVG).</p>
+      <p>Om uw vraag te beantwoorden, contactaanvragen op te volgen en, als u dat wenst, een samenwerking voor te bereiden.</p>
+      <p>De verwerking van persoonsgegevens voor het behandelen en opvolgen van contactaanvragen is gebaseerd op het gerechtvaardigd belang van SCAS om vragen te beantwoorden, zakelijke contacten te onderhouden en de werking en beveiliging van de online contactmogelijkheden te waarborgen, overeenkomstig artikel 6, lid 1, punt f van de Algemene Verordening Gegevensbescherming (AVG/GDPR). Bereidt SCAS op uw verzoek een samenwerking voor, dan steunt die verwerking op maatregelen die op uw verzoek worden genomen voorafgaand aan een overeenkomst (artikel 6, lid 1, punt b AVG).</p>
+      <p>Het vakje “Ik heb de privacyverklaring gelezen” bevestigt alleen dat u deze verklaring hebt gelezen. Het is geen toestemming en niet de rechtsgrond van de verwerking.</p>
       <h2>Hoe lang?</h2>
-      <p>Niet langer dan nodig: maximaal twee jaar na het laatste contact, tenzij er een samenwerking volgt.</p>
+      <p>Ingezonden formulieren worden in het Form.taxi-archief gedurende maximaal 30 dagen bewaard.</p>
+      <p>De aan SCAS bezorgde e-mails worden niet langer bewaard dan noodzakelijk voor de behandeling en opvolging van de contactaanvraag: maximaal twee jaar na het laatste contact, tenzij er een samenwerking volgt, en rekening houdend met eventuele toepasselijke contractuele en wettelijke verplichtingen.</p>
       <h2>Met wie worden ze gedeeld?</h2>
-      <p>Uw gegevens worden niet verkocht of doorgegeven. Enkel de hosting- en e-maildienstverlener verwerkt ze, als verwerker en binnen de Europese Unie.</p>
+      <p>Uw gegevens worden niet verkocht of aan derden doorgegeven voor hun eigen doeleinden. SCAS schakelt hiervoor verwerkers in: Form.taxi voor het contactformulier en Microsoft 365 voor e-mail.</p>
+      <p>Voor de verwerking via Form.taxi heeft SCAS een verwerkersovereenkomst afgesloten. De verwerking en opslag van ingezonden formulieren door Form.taxi vinden plaats binnen de Europese Unie. De aan SCAS bezorgde e-mails worden verwerkt binnen de Microsoft 365-omgeving van SCAS.</p>
       <h2>Cookies</h2>
       <p>Deze website plaatst geen tracking- of advertentiecookies. Bezoekersstatistieken worden, als ze gebruikt worden, zonder cookies en geanonimiseerd verzameld.</p>
       <h2>Uw rechten</h2>
       <p>U hebt recht op inzage, verbetering, wissing, beperking, bezwaar en overdraagbaarheid. Stuur hiervoor een e-mail naar info@scas.be of een brief. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.</p>
+      <p>U kunt in het bijzonder op elk moment bezwaar maken tegen de verwerking van uw gegevens op basis van gerechtvaardigd belang.</p>
     </div>
   </section>
 </div>
