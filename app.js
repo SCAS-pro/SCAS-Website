@@ -1268,6 +1268,7 @@
 
   $('#scan-discuss').addEventListener('click', () => {
     if (!lastSummary) return;
+    toonFormulier();                                       // ook na een eerdere verzending: formulier weer zichtbaar
     $('#c-subject').value = 'zelfscan';
     $('#c-message').value = lastSummary;
     location.hash = 'contact';
@@ -1387,6 +1388,15 @@
     form.hidden = false;
     $('#c-name').focus();
   });
+  // Na een geslaagde verzending staat het bedankpaneel in de plaats van het formulier. Wie daarna een resultaat
+  // van de zelfscan of de regelgevingswijzer wil bespreken, krijgt het formulier terug, zonder het leeg te maken:
+  // de overgenomen tekst blijft staan.
+  function toonFormulier() {
+    if (!form.hidden) return;
+    toonStatus(null);
+    success.hidden = true;
+    form.hidden = false;
+  }
   verzendKnop.disabled = false;                            // pas nu is de verzendlogica gekoppeld
 
   /* ---------------------------------------------------------- regelgevingswijzer */
@@ -1414,6 +1424,7 @@
   wijzerBtn.addEventListener('click', () => {
     const sits = sitChips.filter(c => c.checked).map(c => c.nextElementSibling.textContent.trim());
     const fws = fwTagged.filter(r => r.classList.contains('on')).map(r => r.querySelector('h3').textContent.trim());
+    toonFormulier();                                       // ook na een eerdere verzending: formulier weer zichtbaar
     $('#c-subject').value = 'risk';
     $('#c-message').value = vertaal('Regelgevingswijzer') + '\n'
       + vertaal('Van toepassing op onze organisatie: {0}.', sits.join('; ')) + '\n'
