@@ -555,6 +555,71 @@ a:hover .arrow::after, .btn:hover .arrow::after { transform: translateX(3px); }
 .page-hero h1 { margin-top: 12px; max-width: 17em; }
 .page-hero .lead { margin-top: 20px; }
 .page-hero .cta-row { margin-top: 28px; }
+
+/* Pensioenfondsen: hoofdsectie in HTML/CSS, op maat van de vroegere afbeelding (1200 × 491).
+   Maten in cqw volgen de breedte van het blok zoals de afbeelding meeschaalde (1 px van de afbeelding
+   = 1/12 cqw); de ondergrenzen houden tekst en knop leesbaar op smalle schermen. */
+.pf-hero {
+  container-type: inline-size;
+  --pf-kop: #082440;
+  --pf-tekst: #0E1B2B;
+  --pf-accent: var(--teal-ink);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pf-hero { --pf-kop: var(--ink); --pf-tekst: var(--ink); } }
+:root[data-theme="dark"] .pf-hero { --pf-kop: var(--ink); --pf-tekst: var(--ink); }
+.pf-hero-inhoud {
+  padding: 48px 0 72px 24px;
+  padding: 6.1cqw 0 11.5cqw 3.4cqw;
+}
+.pf-hero-eyebrow {
+  display: flex; align-items: center; gap: 10px; gap: .85cqw;
+  margin-left: -0.65cqw;
+  font: 700 1rem/1 var(--font-display);
+  font-size: max(.95rem, 1.8cqw);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--pf-accent);
+}
+.pf-hero-eyebrow::before {
+  content: ""; flex: none;
+  width: 48px; width: max(32px, 5.6cqw);
+  height: 3px; height: max(2px, .25cqw);
+  background: currentColor;
+}
+.page-hero .pf-hero-titel {
+  max-width: none;
+  margin-top: 16px; margin-top: 1.27cqw;
+  font-weight: 700;
+  font-size: 2.6rem; font-size: max(2rem, 4.33cqw);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: var(--pf-kop);
+}
+.pf-hero-tekst {
+  margin-top: 20px; margin-top: 1.75cqw;
+  max-width: 95cqw;
+  font-family: var(--font-body);
+  font-size: 1.15rem; font-size: max(1.05rem, 2cqw);
+  line-height: 1.42;
+  color: var(--pf-tekst);
+}
+.pf-hero-knop {
+  margin-top: 32px; margin-top: 2.9cqw;
+  margin-left: -2px; margin-left: -.2cqw;
+  gap: 14px; gap: 1.2cqw;
+  font: 700 1.15rem/1 var(--font-display);
+  font-size: max(1.1rem, 2cqw);
+  letter-spacing: -.015em;
+  padding: 18px 24px; padding: max(14px, 1.55cqw) max(18px, 2.05cqw);
+  border-radius: 5px;
+}
+.pf-hero-knop::after {
+  content: ""; flex: none;
+  width: .5em; height: .5em;
+  margin-right: .16em;
+  border-top: .15em solid currentColor; border-right: .15em solid currentColor;
+  transform: rotate(45deg);
+}
 .page-hero-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(28px, 5vw, 72px); align-items: end; }
 .page-hero-grid > * { min-width: 0; }
 @media (max-width: 880px) { .page-hero-grid { grid-template-columns: minmax(0, 1fr); } }
